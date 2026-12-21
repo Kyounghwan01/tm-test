@@ -1,0 +1,122 @@
+/* 공통 토큰 — _harness/shared/tokens.css(build-tokens.mjs 생성물)를 그대로 옮긴 부분. 직접 고치지 말고 tokens.json에서 다시 생성한다. */
+:root {
+  /* primitive · color (Figma 변수 이름 그대로) */
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  --color-gray-25: #F7F7F7;
+  --color-gray-50: #F2F2F2;
+  --color-gray-100: #E6E6E6;
+  --color-gray-150: #D9D9D9;
+  --color-gray-200: #CCCCCC;
+  --color-gray-300: #B3B3B3;
+  --color-gray-350: #A6A6A6;
+  --color-gray-400: #999999;
+  --color-gray-500: #808080;
+  --color-gray-550: #737373; /* cds-color/solid-550 — PC 상품 탭 비선택 */
+  --color-gray-600: #666666;
+  --color-gray-700: #4D4D4D;
+  --color-gray-800: #333333;
+  --color-gray-900: #1A1A1A;
+  --color-orange-50: #FFEDE6;
+  --color-orange-400: #FF7D2C;
+  --color-orange-500: #FF6200;
+  --color-orange-border-active: #FF5000;
+  --color-purple-50: #EFEBFF;
+  --color-purple-300: #A89CFE;
+  --color-purple-400: #7F73FF;
+  --color-purple-500: #6557F9;
+  --color-purple-600: #4D3FF3;
+  --color-blue-50: #E6EFFF;
+  --color-pink-50: #FDECF2;
+  --color-red-500: #FF0000;
+  --color-focus-blue: #006EFF;
+  /* primitive · radius */
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-24: 24px;
+  --radius-pill: 999px;
+  /* primitive · motion */
+  --motion-duration-fast: 200ms;
+  --motion-duration-base: 300ms;
+  --motion-ease-out: ease-out;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  /* primitive · layer */
+  --z-raised: 2;
+  --z-sticky: 100;
+  --z-fixed: 200;
+  --z-floating: 300;
+  --z-overlay: 500;
+  --z-modal: 600;
+  --z-toast: 700;
+  /* semantic — 컴포넌트 CSS는 여기부터 참조 */
+  --ds-action-primary: var(--color-orange-500);
+  --ds-action-primary-soft: var(--color-orange-50);
+  --ds-text-primary: var(--color-black);
+  --ds-text-strong: var(--color-gray-900);
+  --ds-text-secondary: var(--color-gray-600);
+  --ds-text-tertiary: var(--color-gray-500);
+  --ds-line-default: var(--color-gray-100);
+  --ds-line-strong: var(--color-gray-800);
+  --ds-surface-base: var(--color-white);
+  --ds-surface-muted: var(--color-gray-50);
+  --ds-surface-subtle: var(--color-gray-25);
+  --ds-feedback-negative: var(--color-red-500);
+  --ds-focus-ring: var(--color-focus-blue);
+  /* typography */
+  --ds-font: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --ds-letter-spacing: -0.5px;
+}
+
+/* TM 사이트 토큰 — site.json > siteTokens에 등록. 회색은 공통 primitive 참조,
+   팔레트 밖 값은 Figma 변수(M6V4SHVyxloDFrVXOOxRgC)에서 확인된 것만 둔다. */
+:root {
+  /* 레이아웃 */
+  --tm-breakpoint-desktop: 1024px;
+  --tm-content-mobile: 680px; /* 해상도 규칙 Figma 2802:7102: ~720 화면 폭 100%(좌우 20), 721~1023 720 고정 → 본문 최대 680 (이전 350 고정) */
+  --tm-float-widget-right: 60px; /* PC 상담 위젯 right — 이전 디자인으로 되돌리려면 44px */
+  --tm-content-desktop: 680px;
+  --tm-content-wide: 1024px;
+
+  /* 회색 역할 (공통 팔레트 참조) */
+  --tm-line-strong-table: var(--color-gray-200); /* CDS border-highlight · 해약환급금 표 위아래 선 */
+  --tm-space-note: 4px;  /* cds-space/100 — ※ 안내 문구 문장 사이·※와 본문 사이 (Figma note-list/note-item) */
+  --tm-text-deposit-title: var(--color-orange-border-active); /* 예금자보호제도 제목. Figma #FF581A(변수 없음) → 가장 가까운 cds-border-active 사용, TM-036 */
+  --tm-text-toggle: #404040;
+  --tm-text-source: var(--tm-text-toggle);       /* cds solid-750 · 히어로 출처 문구 */
+  --tm-footer-info: rgb(255 255 255 / 80%);     /* 푸터 회사 정보: 흰색 + 레이어 80% */                    /* CDS solid-750 · 보장 자세히 보기 토글 문구 */
+  --tm-text-body: var(--color-gray-700);        /* 본문 설명. TM 시안 실사용 #4D4D4D */
+  --tm-text-disabled: var(--color-gray-350);    /* 비활성 탭·승인번호 */
+  --tm-icon-strong: var(--color-gray-800);      /* 닫기 아이콘·물음표 면 */
+  --tm-line-light: var(--color-gray-150);       /* 표 행 구분·보장 카드 테두리 */
+  --tm-line-medium: var(--color-gray-200);      /* 표 상·하단선·상담 알약 테두리 */
+  --tm-line-emphasis: var(--color-gray-600);    /* 가입예시 합계 행 */
+  --tm-feature-coverage-surface: color-mix(in srgb, var(--tm-feature-surface) 95%, var(--color-black)); /* 보장 펼침 목록: cds-color/alpha-50(검정 5%) × 섹션 면 */
+  --tm-header-partner: var(--color-gray-100);   /* PC 헤더 파트너 표기 (TM-007 확인 전) */
+  --tm-footer: var(--color-gray-900);
+  --tm-tab-active: var(--color-orange-border-active); /* CDSLineTab 선택 밑줄 cds-border-active #FF5000 */
+
+  /* Figma 확인 색 (site.json > designColors) */
+  --tm-feature-surface: #e1d4c9;   /* warm-neutral/200 */
+  --tm-benefit-surface: #f7f1e9;   /* background/default */
+  --tm-feature-title: #3a2f2c;     /* warm-neutral/900 */
+  --tm-feature-text: #948179;      /* warm-neutral/500 */
+  --tm-promotion: #60514d;
+  --tm-consult-accent: #ff581a;    /* 하단 상담 알약 글자 */
+  --tm-action-pressed: #d95300;    /* CDSButton/Solid Pressed (Figma 438:27806, 변수 없음) */
+  --tm-notice-positive: #00af00;          /* cds-color/ligthgreen-800 — 보험료 결과 안내 배지 글자 */
+  --tm-notice-positive-surface: #ecfbe6;  /* cds-color/ligthgreen-50 — 같은 배지 면 */
+  --tm-advisor-surface: #fcf6f0;   /* 상담원 아바타 원 면 (Figma 2260:86343, 변수 없음) */
+  --tm-advisor-label: var(--color-orange-400); /* 루프 중 말풍선 글자. Figma 원값 #FF7A34(변수 없음) → TM-008 */
+  --tm-badge-tel-text: #ED3075;   /* CDSBadge '전화 가입' 글자·아이콘 (Figma 2201:120537, 변수 없음 → TM-037) */
+  --tm-badge-tel-surface: #FDECF2; /* CDSBadge 배경 */
+  --tm-float-widget-shadow: 0 0 1px rgb(0 0 0 / 4%), 0 -4px 16px rgb(0 0 0 / 8%); /* PC 상담 위젯 I2105:163780;2243:66647 */
+  --tm-advisor-shadow: 0 0 1px rgb(0 0 0 / 4%), 0 4px 16px rgb(0 0 0 / 8%);        /* Elevation_Deep Bottom */
+  --tm-advisor-shadow-hover: 0 0 7.7px rgb(0 0 0 / 14%), 0 4px 18px rgb(0 0 0 / 18%); /* 호버 2260:86357 */
+
+  /* 기존 사이트 토큰 (이번 범위 밖, 값 유지) */
+  --tm-point-label: #f5f5f5;
+  --tm-footer-muted: #a7a7a7;
+}

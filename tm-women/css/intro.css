@@ -1,0 +1,70 @@
+/* =====================================================================
+   진입 인트로 모션 (TM-028) — index.html은 A안, intro-test.html은 A·B·C 비교
+   틀(헤더·탭·하단 CTA)은 바로, 히어로 문구·일러스트·할인 배너만 순서대로 등장
+   ?intro=a(기본, 문구 먼저 차례로) | b(일러스트 먼저) | c(문구 마스크 공개)
+   transform 대신 translate·scale 속성 사용 — 기존 위치 transform(translateX(-50%) 등)과 충돌 없음
+   ===================================================================== */
+:root { --intro-ease: cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+@keyframes intro-rise   { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: none; } }
+@keyframes intro-fade   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-art    { from { opacity: 0; translate: 0 12px; scale: 0.94; } to { opacity: 1; translate: none; scale: none; } }
+@keyframes intro-pop    { from { opacity: 0; scale: 0.9; } to { opacity: 1; scale: none; } }
+@keyframes intro-mask   { from { translate: 0 105%; } to { translate: none; } }
+
+.intro-line { display: block; }
+
+/* 준비 중(그림 받는 동안): 대상만 숨김. 틀은 그대로 보임 */
+.intro-on:not(.intro-play) .hero-eyebrow,
+.intro-on:not(.intro-play) .intro-line,
+.intro-on:not(.intro-play) .hero-source,
+.intro-on:not(.intro-play) .hero-visual img,
+.intro-on:not(.intro-play) .hero-promotion { opacity: 0; }
+.intro-on.intro-c:not(.intro-play) .intro-line,
+.intro-on.intro-c:not(.intro-play) .hero-eyebrow { opacity: 1; }
+.intro-c .intro-line > span,
+.intro-c .hero-eyebrow > span { display: block; }
+.intro-on.intro-c:not(.intro-play) .intro-line > span,
+.intro-on.intro-c:not(.intro-play) .hero-eyebrow > span { translate: 0 105%; }
+
+.intro-play .hero-eyebrow,
+.intro-play .intro-line,
+.intro-play .hero-source,
+.intro-play .hero-visual img,
+.intro-play .hero-promotion { animation-fill-mode: both; animation-timing-function: var(--intro-ease); }
+
+/* A — 문구 먼저 차례로, 일러스트는 살짝 커지며 자리 잡기 (약 0.9초) */
+.intro-play.intro-a .hero-eyebrow   { animation-name: intro-rise; animation-duration: 300ms; animation-delay: 100ms; }
+.intro-play.intro-a .intro-line     { animation-name: intro-rise; animation-duration: 300ms; animation-delay: calc(180ms + var(--i) * 80ms); }
+.intro-play.intro-a .hero-source    { animation-name: intro-fade; animation-duration: 200ms; animation-delay: 340ms; }
+.intro-play.intro-a .hero-visual img{ animation-name: intro-art;  animation-duration: 500ms; animation-delay: 300ms; }
+.intro-play.intro-a .hero-promotion { animation-name: intro-rise; animation-duration: 300ms; animation-delay: 700ms; }
+
+/* B — 일러스트 먼저 크게, 문구는 뒤따라 (약 1초) */
+.intro-play.intro-b .hero-visual img{ animation-name: intro-pop;  animation-duration: 500ms; animation-delay: 0ms; }
+.intro-play.intro-b .hero-eyebrow   { animation-name: intro-rise; animation-duration: 300ms; animation-delay: 300ms; }
+.intro-play.intro-b .intro-line     { animation-name: intro-rise; animation-duration: 300ms; animation-delay: calc(380ms + var(--i) * 80ms); }
+.intro-play.intro-b .hero-source    { animation-name: intro-fade; animation-duration: 200ms; animation-delay: 540ms; }
+.intro-play.intro-b .hero-promotion { animation-name: intro-rise; animation-duration: 300ms; animation-delay: 750ms; }
+
+/* C — 줄마다 아래에서 잘린 채 올라오며 드러남 (약 1.1초) */
+.intro-c .intro-line,
+.intro-c .hero-eyebrow { overflow: hidden; }
+.intro-play.intro-c .hero-eyebrow > span { animation: intro-mask 500ms var(--intro-ease) 100ms both; }
+.intro-play.intro-c .intro-line > span   { animation: intro-mask 600ms var(--intro-ease) calc(200ms + var(--i) * 110ms) both; }
+.intro-play.intro-c .hero-source    { animation-name: intro-fade; animation-duration: 300ms; animation-delay: 600ms; }
+.intro-play.intro-c .hero-visual img{ animation-name: intro-art;  animation-duration: 600ms; animation-delay: 350ms; }
+.intro-play.intro-c .hero-promotion { animation-name: intro-rise; animation-duration: 300ms; animation-delay: 800ms; }
+
+/* 비교용 전환 칩 (시험 페이지 전용) */
+.intro-switch {
+  position: fixed; left: 16px; top: 50%; z-index: 300; translate: 0 -50%;
+  display: flex; flex-direction: column; gap: 4px; padding: 6px;
+  border-radius: 999px; background: var(--color-gray-900); box-shadow: 0 4px 12px rgb(0 0 0 / 16%);
+}
+.intro-switch a, .intro-switch button {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  color: var(--color-white); font-size: 13px; font-weight: 700; line-height: 1; text-decoration: none; cursor: pointer;
+}
+.intro-switch a[aria-current="true"] { background: var(--ds-action-primary); }
+.intro-switch button { font-size: 16px; }

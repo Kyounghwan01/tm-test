@@ -1,0 +1,19 @@
+/*
+ * 발표 복사본 전용 보정 — 원본 프로토타입은 건드리지 않는다.
+ * 6. 스크롤 등장 인터랙션: transform 대신 개별 translate 속성을 써서 기존 transform(예: 상담원 이미지 translateX(50%))과 겹치지 않게 한다.
+ */
+.pr-v, .pr-h {
+  opacity: 0;
+  transition: opacity 500ms cubic-bezier(0.2, 0, 0, 1), translate 500ms cubic-bezier(0.2, 0, 0, 1);
+  transition-delay: var(--pr-d, 0ms);
+}
+.pr-v { translate: 0 24px; }
+.pr-h { translate: 32px 0; }
+.pr-v.pr-in, .pr-h.pr-in { opacity: 1; translate: none; }
+@media (max-width: 0px) {
+  .pr-v, .pr-h { opacity: 1; translate: none; transition: none; }
+}
+/* 1. 화면 전환 직후 스크립트 포커스(tabindex=-1 대상)에 생기는 테두리 제거 — 키보드 탐색 포커스 표시는 그대로 */
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none !important; box-shadow: none; }
+/* 발표 화면이 프레임을 다시 띄울 때 페이지 전환이 취소되며 오류가 나므로 끈다(발표 화면이 전환 연출을 대신함) */
+@view-transition { navigation: none; }

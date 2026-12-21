@@ -1,0 +1,52 @@
+/* PC 상담원 플로팅 모션 — Figma 2360:87187 타임라인 그대로 (2초. 말풍선은 1회 재생 후 고정. 아바타는 아래 hold 키프레임으로 포즈별 5초 유지). 값 수정 금지.
+   적용(animation) 선언은 style.css의 .advisor-* 규칙, reduced-motion 정지도 style.css 하단 */
+@keyframes advisor-bubble-in {
+  0%, 4.31% { opacity: 0; animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+  17.43%, 100% { opacity: 1; }
+}
+
+@keyframes advisor-bubble-width {
+  0%, 10.99% { width: 25px; animation-timing-function: cubic-bezier(0.714, 0, 1, 1); }
+  26.41% { width: 152px; }
+  50.74%, 100% { width: 146px; }
+}
+
+@keyframes advisor-label-in {
+  0%, 27.66% { opacity: 0; animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+  43.6%, 100% { opacity: 1; }
+}
+
+@keyframes advisor-avatar-slide {
+  0%, 94.83% { transform: translate(0, 0); animation-timing-function: ease-in; }
+  99.99%, 100% { transform: translate(-71.5px, 0.142px); }
+}
+
+@keyframes advisor-avatar-first {
+  0%, 92.43% { opacity: 1; animation-timing-function: ease-in; }
+  99.99%, 100% { opacity: 0; }
+}
+
+@keyframes advisor-avatar-second {
+  0%, 96.5% { opacity: 0; animation-timing-function: ease-in; }
+  99.99%, 100% { opacity: 1; }
+}
+
+/* 아바타 롤링 유지 시간 확장(리뷰 요청 2026-11-26): 포즈마다 5초 유지 → TM-009
+   10.3초 한 바퀴 = 턱 괸 포즈 약 5초 → 정면 포즈 약 5초. 전환 구간 길이·easing은 위 Figma 값(0.07~0.15초)을 그대로 씀 */
+@keyframes advisor-avatar-hold-slide {
+  0%, 49% { transform: translate(0, 0); animation-timing-function: ease-in; }
+  50%, 99% { transform: translate(-71.5px, 0.142px); animation-timing-function: ease-in; }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes advisor-avatar-hold-first {
+  0%, 48.53% { opacity: 1; animation-timing-function: ease-in; }
+  50%, 99.32% { opacity: 0; animation-timing-function: ease-in; }
+  100% { opacity: 1; }
+}
+
+@keyframes advisor-avatar-hold-second {
+  0%, 49.32% { opacity: 0; animation-timing-function: ease-in; }
+  50%, 98.53% { opacity: 1; animation-timing-function: ease-in; }
+  100% { opacity: 0; }
+}
